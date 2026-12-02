@@ -198,11 +198,13 @@ function startScraperLoop() {
               'poll_interval_ms',
               ENV_INTERVALS.poll_interval_ms
             );
-            // guild_id = '' (legacy) 無法用 getGuildSetting 讀寫，改用全域 key fallback
-            const lastCheckKey = guildId ? `guild:${guildId}:ptt_last_check` : 'ptt_last_check';
+            // Track polling per board so one board cannot delay another in the same guild or DM.
+            const lastCheckKey = guildId
+              ? `guild:${guildId}:ptt_last_check:${board}`
+              : `ptt_last_check:${board}`;
             const lastCheckMs = parseInt(db.getSetting(lastCheckKey) || '0', 10);
 
-            // Skip guilds that are not due for a check yet
+            // Skip this guild's board if it is not due for a check yet
             if (now - lastCheckMs < guildInterval) continue;
 
             const guildLastAid = db.getGuildBoardState(guildId, board);
