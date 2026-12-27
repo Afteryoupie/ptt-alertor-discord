@@ -1,6 +1,18 @@
-# PTT Alertor Discord Bot
+# PTT Alertor Discord Bot｜PTT 文章追蹤與商店補貨通知機器人
 
-一個極度輕量、針對低資源環境（如 Google Cloud e2-micro VM）優化的 PTT 文章追蹤 + 商店補貨通知機器人。
+[![Release](https://img.shields.io/github/v/release/Afteryoupie/ptt-alertor-discord?style=flat-square&color=5865F2)](https://github.com/Afteryoupie/ptt-alertor-discord/releases/latest)
+[![License: ISC](https://img.shields.io/badge/License-ISC-blue.svg?style=flat-square)](LICENSE)
+[![Node.js](https://img.shields.io/badge/Node.js-18%2B-339933?style=flat-square&logo=nodedotjs&logoColor=white)](package.json)
+[![discord.js v14](https://img.shields.io/badge/discord.js-v14-5865F2?style=flat-square&logo=discord&logoColor=white)](package.json)
+
+一個極度輕量、針對低資源環境（如 Google Cloud `e2-micro` VM）優化的 **PTT 看板／關鍵字／置底推文即時追蹤 + 台灣商店補貨通知（Funbox、誠品線上等）Discord 機器人**。
+
+> **English Summary (for Search & AI Agents):**
+> Ultra-lightweight (<60MB RAM) **Discord bot for Taiwan PTT BBS alerts** (board keywords, authors, pinned-thread push comments) and **e-commerce restock notifications** (Funbox, Eslite, etc.), powered by `discord.js` v14, RegExp HTML parsing, and SQLite (WAL mode). Designed to run 24/7 on free-tier/low-memory cloud VMs with `systemd`.
+
+## 📦 快速下載（打包版）
+
+不想使用 `git clone`？可直接前往 **[Releases 最新版本](https://github.com/Afteryoupie/ptt-alertor-discord/releases/latest)** 下載打包好的 **`ptt-alertor-discord-v1.0.0.zip`**，解壓縮後依下方步驟執行 `npm install` 與設定 `.env` 即可啟動。
 
 ## 🌟 特色
 - **低資源佔用**：使用 RegExp 解析網頁，避開了沉重的 DOM 解析器，RAM 佔用 < 60MB。
